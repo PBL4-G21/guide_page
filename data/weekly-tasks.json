@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:47:05.494Z",
+  "updated": "2026-12-09T07:47:07.015Z",
   "members": [
     {
       "id": "km",
@@ -86,7 +86,8 @@
         {
           "id": "w1-g1",
           "text": "Roles fixed and recorded in Jira and Confluence",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-09T07:47:07.015Z"
         },
         {
           "id": "w1-g2",
