@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:48:01.303Z",
+  "updated": "2026-12-09T07:48:02.562Z",
   "members": [
     {
       "id": "km",
@@ -147,8 +147,8 @@
             "id": "w1-wy-1",
             "text": "Create Jira project and add all members",
             "jira": "PBLG2-8",
-            "done": false,
-            "doneAt": null
+            "done": true,
+            "doneAt": "2026-12-09T07:48:02.562Z"
           }
         ],
         "my": [
