@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:46:39.653Z",
+  "updated": "2026-12-09T07:46:42.308Z",
   "members": [
     {
       "id": "km",
@@ -166,7 +166,8 @@
             "id": "w1-my-3",
             "text": "Submit Assignments #1 and #2 on Moodle",
             "jira": "PBLG2-17",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-09T07:46:42.308Z"
           }
         ],
         "he": [],
