@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T00:00:00Z",
+  "updated": "2026-12-09T07:46:38.266Z",
   "members": [
     {
       "id": "km",
@@ -158,7 +158,8 @@
             "id": "w1-my-2",
             "text": "Assign owners to all tasks in Jira",
             "jira": "PBLG2-11",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-09T07:46:38.266Z"
           },
           {
             "id": "w1-my-3",
