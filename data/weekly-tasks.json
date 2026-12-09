@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:46:38.266Z",
+  "updated": "2026-12-09T07:46:39.653Z",
   "members": [
     {
       "id": "km",
@@ -152,7 +152,8 @@
             "id": "w1-my-1",
             "text": "Fix team roles and record them",
             "jira": "PBLG2-9",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-09T07:46:39.653Z"
           },
           {
             "id": "w1-my-2",
