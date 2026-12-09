@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:46:50.489Z",
+  "updated": "2026-12-09T07:47:05.494Z",
   "members": [
     {
       "id": "km",
@@ -96,7 +96,8 @@
         {
           "id": "w1-g3",
           "text": "Assignments #1 and #2 submitted on Moodle",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-09T07:47:05.494Z"
         },
         {
           "id": "w1-g4",
