@@ -1,3 +1,4 @@
 {
+  "cleanUrls": true,
   "ignoreCommand": "if git diff --quiet HEAD^ HEAD -- . ':(exclude)data/weekly-tasks.json' 2>/dev/null; then exit 0; else exit 1; fi"
 }
