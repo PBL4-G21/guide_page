@@ -1,0 +1,21 @@
+/* OverLap brand layer for the guide site. Source of truth: ../Brand/tokens.css */
+:root {
+  --ol-blue: #2457e6;          /* beam 1, primary */
+  --ol-beam2: #7d9cf2;         /* beam 2 on light */
+  --ol-blend: #0b2a7a;         /* overlap on light */
+  --ol-lap: #2457e6;           /* "Lap" in the wordmark */
+  --ol-font-display: "Space Grotesk", var(--font);
+}
+:root[data-theme="dark"] {
+  --ol-beam2: #1a44b8;
+  --ol-blend: #9db8ff;
+  --ol-lap: #6f93f2;
+}
+.ol-mark { width: 26px; height: 26px; flex: none; display: block; }
+.ol-mark .b1 { fill: var(--ol-blue); }
+.ol-mark .b2 { fill: var(--ol-beam2); }
+.ol-mark .bl { fill: var(--ol-blend); }
+.ol-mark .dot { fill: var(--fg); }
+.ol-wm { font-family: var(--ol-font-display); font-weight: 700; font-size: 18px; letter-spacing: -.02em; color: var(--fg); }
+.ol-wm em { font-style: normal; color: var(--ol-lap); }
+h1, h2 { font-family: var(--ol-font-display); }
