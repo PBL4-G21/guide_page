@@ -69,24 +69,27 @@
   @media (max-width: 1000px) { nav.top a.nav { display: none; } }
   @media (max-width: 480px) { nav.top .brand small { display: none; } nav.top .wrap { gap: 12px; } }
 
-  /* Hero: always the dark "projection room" */
-  .stage { position: relative; background: #0f1115; color: #e6e8ec; overflow: hidden; border-bottom: 1px solid #22262e; }
-  .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#1a1e26 1px, transparent 1px), linear-gradient(90deg, #1a1e26 1px, transparent 1px); background-size: 56px 56px; opacity: .6; }
+  /* Hero */
+  .stage { position: relative; background: var(--bg); color: var(--fg); overflow: hidden; border-bottom: 1px solid var(--line); }
+  .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; opacity: .6; }
   .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 84px 0 76px; }
   @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; padding: 56px 0; } }
-  .stage h1 { font-size: clamp(40px, 5.6vw, 64px); letter-spacing: -.035em; color: #e6e8ec; }
-  .stage p.sub { font-size: 18px; color: #aab1bd; max-width: 520px; margin: 20px 0 0; }
+  .stage h1 { font-size: clamp(40px, 5.6vw, 64px); letter-spacing: -.035em; color: var(--fg); }
+  .stage p.sub { font-size: 18px; color: var(--fg-2); max-width: 520px; margin: 20px 0 0; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-  .stage .btn.ghost { color: #e6e8ec; border-color: #343a45; }
-  .stage .btn.ghost:hover { background: #161a21; border-color: #4b5160; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 44px 0 0; padding-top: 4px; border-top: 1px solid #22262e; }
-  .facts div { padding: 16px 28px 0 0; margin-right: 28px; border-right: 1px solid #22262e; }
+  .stage .btn.ghost { color: var(--fg); border-color: var(--line-2); background: var(--bg); }
+  .stage .btn.ghost:hover { background: var(--bg-2); border-color: var(--fg-3); }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 44px 0 0; padding-top: 4px; border-top: 1px solid var(--line); }
+  .facts div { padding: 16px 28px 0 0; margin-right: 28px; border-right: 1px solid var(--line); }
   .facts div:last-child { border-right: 0; margin-right: 0; }
   @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts div { border-right: 0; } }
-  .facts dt { font-size: 12.5px; color: #8b919e; }
-  .facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; color: #e6e8ec; }
-  .facts dd small { display: block; font-weight: 400; color: #8b919e; font-size: 13px; }
+  .facts dt { font-size: 12.5px; color: var(--fg-3); }
+  .facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; color: var(--fg); }
+  .facts dd small { display: block; font-weight: 400; color: var(--fg-3); font-size: 13px; }
   .beams { width: 100%; height: auto; display: block; }
+  .beams .bm1 { fill: var(--ol-blue); fill-opacity: .55; } .beams .bm2 { fill: var(--ol-beam2); fill-opacity: .7; } .beams .bml { fill: var(--ol-blend); fill-opacity: .9; }
+  .beams .lens { fill: var(--fg); } .beams .scr { fill: var(--line-2); } .beams .scr-bl { fill: var(--ol-blend); }
+  .beams text { fill: var(--fg-3); } .beams text.hl { fill: var(--blend); }
 
   /* Sections */
   section { padding: 96px 0 0; }
@@ -251,14 +254,14 @@
   pre .c { color: #8b919e; } pre .p { color: #9db8ff; user-select: none; }
 
   /* Footer */
-  footer.site { margin-top: 112px; background: #0f1115; color: #aab1bd; padding: 48px 0; font-size: 13.5px; border-top: 1px solid #22262e; }
+  footer.site { margin-top: 112px; background: var(--bg-2); color: var(--fg-2); padding: 48px 0; font-size: 13.5px; border-top: 1px solid var(--line); }
   footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
   footer.site .lock { display: flex; align-items: center; gap: 14px; }
   footer.site .lock .ol-mark { width: 40px; height: 40px; }
-  footer.site .lock .ol-wm { font-size: 22px; color: #e6e8ec; } footer.site .lock .ol-wm em { color: #6f93f2; }
-  footer.site .lock span { display: block; color: #8b919e; }
+  footer.site .lock .ol-wm { font-size: 22px; }
+  footer.site .lock span { display: block; color: var(--fg-3); }
   footer.site nav { display: flex; flex-wrap: wrap; gap: 20px; }
-  footer.site a:hover { color: #e6e8ec; }
+  footer.site a:hover { color: var(--fg); }
 </style>
 <script>
   // Theme: the visitor's saved choice, otherwise the OverLap default (dark).
@@ -332,19 +335,19 @@
     </div>
 
     <svg class="beams" viewBox="0 0 560 420" role="img" aria-label="Two projectors light one screen. Their beams overlap in the middle, where the images are blended.">
-      <polygon points="150,40 30,360 370,360" fill="#2457e6" fill-opacity=".55"/>
-      <polygon points="410,40 190,360 530,360" fill="#1a44b8" fill-opacity=".7"/>
-      <polygon points="280,229.1 190,360 370,360" fill="#9db8ff" fill-opacity=".9"/>
-      <circle cx="150" cy="40" r="9" fill="#e6e8ec"/>
-      <circle cx="410" cy="40" r="9" fill="#e6e8ec"/>
-      <rect x="30" y="360" width="500" height="8" rx="4" fill="#343a45"/>
-      <rect x="190" y="360" width="180" height="8" fill="#9db8ff"/>
-      <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#8b919e">
+      <polygon class="bm1" points="150,40 30,360 370,360"/>
+      <polygon class="bm2" points="410,40 190,360 530,360"/>
+      <polygon class="bml" points="280,229.1 190,360 370,360"/>
+      <circle class="lens" cx="150" cy="40" r="9"/>
+      <circle class="lens" cx="410" cy="40" r="9"/>
+      <rect class="scr" x="30" y="360" width="500" height="8" rx="4"/>
+      <rect class="scr-bl" x="190" y="360" width="180" height="8"/>
+      <g font-family="ui-monospace,Menlo,monospace" font-size="12">
         <text x="150" y="20" text-anchor="middle">projector L</text>
         <text x="410" y="20" text-anchor="middle">projector R</text>
         <text x="30" y="394">image L</text>
         <text x="530" y="394" text-anchor="end">image R</text>
-        <text x="280" y="394" text-anchor="middle" fill="#9db8ff">overlap · blend zone</text>
+        <text class="hl" x="280" y="394" text-anchor="middle">overlap · blend zone</text>
       </g>
     </svg>
   </div>
@@ -660,7 +663,7 @@
 <footer class="site">
   <div class="wrap">
     <div class="lock">
-      <svg class="ol-mark" viewBox="0 0 64 64" aria-hidden="true"><polygon points="14,10 4,56 44,56" fill="#2457e6"/><polygon points="50,10 20,56 60,56" fill="#1a44b8"/><polygon points="32,37.6 20,56 44,56" fill="#9db8ff"/><circle cx="14" cy="10" r="4" fill="#e6e8ec"/><circle cx="50" cy="10" r="4" fill="#e6e8ec"/></svg>
+      <svg class="ol-mark" viewBox="0 0 64 64" aria-hidden="true"><polygon class="b1" points="14,10 4,56 44,56"/><polygon class="b2" points="50,10 20,56 60,56"/><polygon class="bl" points="32,37.6 20,56 44,56"/><circle class="dot" cx="14" cy="10" r="4"/><circle class="dot" cx="50" cy="10" r="4"/></svg>
       <div><b class="ol-wm">Over<em>Lap</em></b><span>PBL4 Group G2-1 · Two-Projector Stitching · Ritsumeikan University, AY2026</span><span>Last updated 15 December 2026 <!-- TODO: update on each change --></span></div>
     </div>
     <nav><a href="#how">Method</a><a href="#progress">Progress</a><a href="#links">Resources</a><a href="#team">Members</a><a href="#plan">Schedule</a><a href="#run">Usage</a><a href="weekly-tasks.html">Weekly Tasks</a><a href="#top">Back to top ↑</a></nav>
