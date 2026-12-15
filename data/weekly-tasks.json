@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-09T07:48:02.562Z",
+  "updated": "2026-12-15T06:00:00.000Z",
   "members": [
     {
       "id": "km",
@@ -104,24 +104,50 @@
         {
           "id": "w1-g4",
           "text": "Room H708/H709 measured",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-15T00:00:00.000Z"
         }
       ],
       "tasks": {
-        "km": [],
-        "um": [],
+        "km": [
+          {
+            "id": "w1-km-85",
+            "text": "Create GitHub organization PBL4-G21 and invite members",
+            "jira": "PBLG2-85",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-km-92",
+            "text": "Read course material (Week 9 Part 1 and 2) and list what the project must deliver",
+            "jira": "PBLG2-92",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          }
+        ],
+        "um": [
+          {
+            "id": "w1-um-81",
+            "text": "Install M+ for UML and check it exports Python",
+            "jira": "PBLG2-81",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          }
+        ],
         "ps": [
           {
             "id": "w1-ps-1",
             "text": "Study projection model and ray–plane intersection",
             "jira": "PBLG2-18",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
           },
           {
             "id": "w1-ps-2",
             "text": "Study alpha blending and smooth masks",
             "jira": "PBLG2-19",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
           }
         ],
         "lt": [
@@ -129,7 +155,8 @@
             "id": "w1-lt-1",
             "text": "Measure room setup in H708/H709",
             "jira": "PBLG2-20",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
           }
         ],
         "ra": [],
@@ -138,17 +165,53 @@
         "ah": [],
         "wy": [
           {
-            "id": "w1-wy-r1",
-            "text": "Weekly progress status report",
-            "jira": "PBLG2-15",
-            "done": false
-          },
-          {
             "id": "w1-wy-1",
             "text": "Create Jira project and add all members",
             "jira": "PBLG2-8",
             "done": true,
             "doneAt": "2026-12-09T07:48:02.562Z"
+          },
+          {
+            "id": "w1-wy-r1",
+            "text": "Weekly progress status report",
+            "jira": "PBLG2-15",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-wy-68",
+            "text": "Kick-off meeting: project goal, teams, timeline",
+            "jira": "PBLG2-68",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-wy-86",
+            "text": "Create Confluence space and home page (key dates, milestones)",
+            "jira": "PBLG2-86",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-wy-87",
+            "text": "Create Confluence page structure (Scope, Requirements, Research, Design, Setup Guide, Risks, Meeting Notes, Team Roles)",
+            "jira": "PBLG2-87",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-wy-88",
+            "text": "Load 7 epics, tasks and milestones M1–M5 into Jira",
+            "jira": "PBLG2-88",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w1-wy-89",
+            "text": "Team Roles page and one sub-task per role (12 roles)",
+            "jira": "PBLG2-89",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
           }
         ],
         "my": [
@@ -165,6 +228,20 @@
             "jira": "PBLG2-11",
             "done": true,
             "doneAt": "2026-12-09T07:46:38.266Z"
+          },
+          {
+            "id": "w1-my-17",
+            "text": "Submit Assignments #1 and #2 on Moodle",
+            "jira": "PBLG2-17",
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
+          },
+          {
+            "id": "w1-my-90",
+            "text": "Write answers for Assignment #1 and #2 (Word files)",
+            "jira": "PBLG2-90",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
           }
         ],
         "he": [
@@ -179,16 +256,18 @@
         ],
         "co": [
           {
-            "id": "w1-co-r1",
-            "text": "Meeting notes for this week's meetings",
-            "jira": "NEW-2",
-            "done": false
-          },
-          {
             "id": "w1-co-1",
             "text": "Write the project scope page",
             "jira": "PBLG2-10",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
+          },
+          {
+            "id": "w1-co-91",
+            "text": "Meeting notes template on Confluence",
+            "jira": "PBLG2-91",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
           }
         ]
       }
@@ -203,7 +282,8 @@
         {
           "id": "w2-g1",
           "text": "Requirements list agreed",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-15T00:00:00.000Z"
         },
         {
           "id": "w2-g2",
@@ -227,31 +307,36 @@
             "id": "w2-km-1",
             "text": "Write requirements list",
             "jira": "PBLG2-22",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
           },
           {
             "id": "w2-km-2",
             "text": "Group design review and fixes",
             "jira": "PBLG2-27",
-            "done": false
+            "done": false,
+            "status": "In Progress"
           },
           {
             "id": "w2-km-3",
             "text": "Generate Python skeleton with M+ and push to GitHub",
             "jira": "PBLG2-28",
-            "done": false
+            "done": false,
+            "status": "In Progress"
           },
           {
             "id": "w2-km-4",
             "text": "Set up GitHub repository and Python environment",
             "jira": "PBLG2-29",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-11T00:00:00.000Z"
           },
           {
-            "id": "w2-km-5",
-            "text": "GitHub workflow: Issues, Pull Requests, labels",
-            "jira": "NEW-1",
-            "done": false
+            "id": "w2-km-82",
+            "text": "GitHub workflow: Issue for every change, Pull Requests, labels, branch protection",
+            "jira": "PBLG2-82",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "um": [
@@ -259,47 +344,91 @@
             "id": "w2-um-1",
             "text": "Sketch projection geometry",
             "jira": "PBLG2-21",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-10T00:00:00.000Z"
           },
           {
             "id": "w2-um-2",
             "text": "Use case diagram",
             "jira": "PBLG2-23",
-            "done": false
+            "done": false,
+            "status": "In Review"
           },
           {
             "id": "w2-um-3",
             "text": "Class diagram (types, initial values, __init__)",
             "jira": "PBLG2-24",
-            "done": false
+            "done": false,
+            "status": "In Review"
           },
           {
             "id": "w2-um-4",
             "text": "Activity diagram",
             "jira": "PBLG2-25",
-            "done": false
+            "done": false,
+            "status": "In Review"
           },
           {
             "id": "w2-um-5",
             "text": "Deployment diagram",
             "jira": "PBLG2-26",
-            "done": false
+            "done": false,
+            "status": "In Review"
           }
         ],
-        "ps": [],
-        "lt": [],
+        "ps": [
+          {
+            "id": "w2-ps-30",
+            "text": "Load image and split into left/right with overlap",
+            "jira": "PBLG2-30",
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w2-ps-31",
+            "text": "Blend mask generation",
+            "jira": "PBLG2-31",
+            "done": false,
+            "status": "In Progress"
+          }
+        ],
+        "lt": [
+          {
+            "id": "w2-lt-37",
+            "text": "Unit tests for mask generation",
+            "jira": "PBLG2-37",
+            "done": false,
+            "status": "In Progress"
+          }
+        ],
         "ra": [
           {
             "id": "w2-ra-1",
             "text": "Agree Doxygen comment style",
             "jira": "PBLG2-41",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-14T00:00:00.000Z"
           },
           {
             "id": "w2-ra-2",
             "text": "Create shared Doxyfile",
             "jira": "PBLG2-42",
-            "done": false
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w2-ra-83",
+            "text": "Set up Doxygen environment on each Doc member's Mac (Doxygen, Graphviz, Python filter)",
+            "jira": "PBLG2-83",
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w2-ra-84",
+            "text": "Test the Doxyfile on a sample Python file",
+            "jira": "PBLG2-84",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "sr": [],
@@ -307,51 +436,122 @@
         "ah": [],
         "wy": [
           {
-            "id": "w2-wy-r1",
-            "text": "Weekly progress status report",
-            "jira": "PBLG2-15",
-            "done": false
-          },
-          {
             "id": "w2-wy-1",
             "text": "Create the risk list",
             "jira": "PBLG2-14",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-11T00:00:00.000Z"
           },
           {
-            "id": "w2-wy-2",
-            "text": "Milestone report – M2",
-            "jira": "PBLG2-16",
-            "done": false
+            "id": "w2-wy-r1",
+            "text": "Weekly progress status report",
+            "jira": "PBLG2-15",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-69",
+            "text": "Define our Scrum process: 4 sprints, sprint goals, holiday Dec 26 – Jan 5",
+            "jira": "PBLG2-69",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-70",
+            "text": "Turn on Sprints in Jira (Backlog tab), create Sprints 1–4, close Sprint 1, start Sprint 2",
+            "jira": "PBLG2-70",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-71",
+            "text": "Ticket system: Ticket work type, Open/Assigned/Closed workflow, \"Open a ticket\" form, Ticket page tab",
+            "jira": "PBLG2-71",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-72",
+            "text": "Write Ticket Guide (Confluence) with Jira links",
+            "jira": "PBLG2-72",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-73",
+            "text": "Write Sprints Guide (Confluence) with milestones and Jira links",
+            "jira": "PBLG2-73",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-74",
+            "text": "Move milestones and due dates to match the sprints",
+            "jira": "PBLG2-74",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-75",
+            "text": "Build the guide website for the professor (index page, links, deliverables table)",
+            "jira": "PBLG2-75",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-76",
+            "text": "Weekly tasks checklist page (shared, saved to GitHub)",
+            "jira": "PBLG2-76",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-77",
+            "text": "Deploy guide website on Vercel (repo, token, env variables) and share the link",
+            "jira": "PBLG2-77",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w2-wy-80",
+            "text": "Sprint 2 review and retrospective; plan Sprint 3",
+            "jira": "PBLG2-80",
+            "done": false,
+            "status": "To Do"
           }
         ],
-        "my": [],
+        "my": [
+          {
+            "id": "w2-my-79",
+            "text": "Weekly workload check: who is overloaded or blocked",
+            "jira": "PBLG2-79",
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          }
+        ],
         "he": [
           {
             "id": "w2-he-1",
             "text": "Investigate Jira features: timeline, dependencies, time tracking",
             "jira": "PBLG2-12",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-07T00:00:00.000Z"
           },
           {
             "id": "w2-he-2",
             "text": "Investigate file storage in Jira/Confluence",
             "jira": "PBLG2-13",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-08T00:00:00.000Z"
           }
         ],
         "co": [
           {
-            "id": "w2-co-r1",
-            "text": "Meeting notes for this week's meetings",
-            "jira": "NEW-2",
-            "done": false
-          },
-          {
-            "id": "w2-co-1",
-            "text": "Set up Confluence page structure",
-            "jira": "NEW-3",
-            "done": false
+            "id": "w2-co-78",
+            "text": "Weekly meeting notes (Dec 10, Dec 17)",
+            "jira": "PBLG2-78",
+            "done": false,
+            "status": "In Progress"
           }
         ]
       }
@@ -361,7 +561,7 @@
       "label": "Week 3",
       "start": "2026-12-21",
       "end": "2026-12-27",
-      "milestone": "M3 · Prototype stitching (23 Dec)",
+      "milestone": "M3 · Prototype stitching (24 Dec) · M4 · Code & docs complete (25 Dec)",
       "goals": [
         {
           "id": "w3-g1",
@@ -377,100 +577,7 @@
           "id": "w3-g3",
           "text": "Unit tests for masks pass",
           "done": false
-        }
-      ],
-      "tasks": {
-        "km": [],
-        "um": [],
-        "ps": [
-          {
-            "id": "w3-ps-1",
-            "text": "Load image and split into left/right with overlap",
-            "jira": "PBLG2-30",
-            "done": false
-          },
-          {
-            "id": "w3-ps-2",
-            "text": "Blend mask generation",
-            "jira": "PBLG2-31",
-            "done": false
-          },
-          {
-            "id": "w3-ps-3",
-            "text": "Apply masks to each projector image",
-            "jira": "PBLG2-32",
-            "done": false
-          },
-          {
-            "id": "w3-ps-4",
-            "text": "Fullscreen output on each projector",
-            "jira": "PBLG2-33",
-            "done": false
-          },
-          {
-            "id": "w3-ps-5",
-            "text": "Configuration file",
-            "jira": "PBLG2-34",
-            "done": false
-          }
-        ],
-        "lt": [
-          {
-            "id": "w3-lt-1",
-            "text": "Unit tests for mask generation",
-            "jira": "PBLG2-37",
-            "done": false
-          },
-          {
-            "id": "w3-lt-2",
-            "text": "Projector experiment in the room",
-            "jira": "PBLG2-38",
-            "done": false
-          },
-          {
-            "id": "w3-lt-3",
-            "text": "Photos: without vs with blending",
-            "jira": "PBLG2-39",
-            "done": false
-          }
-        ],
-        "ra": [],
-        "sr": [],
-        "ld": [],
-        "ah": [],
-        "wy": [
-          {
-            "id": "w3-wy-r1",
-            "text": "Weekly progress status report",
-            "jira": "PBLG2-15",
-            "done": false
-          },
-          {
-            "id": "w3-wy-1",
-            "text": "Milestone report – M3",
-            "jira": "PBLG2-16",
-            "done": false
-          }
-        ],
-        "my": [],
-        "he": [],
-        "co": [
-          {
-            "id": "w3-co-r1",
-            "text": "Meeting notes for this week's meetings",
-            "jira": "NEW-2",
-            "done": false
-          }
-        ]
-      }
-    },
-    {
-      "id": "w4",
-      "label": "Week 4",
-      "start": "2026-12-28",
-      "end": "2027-01-03",
-      "milestone": "M4 · Code & docs complete (4 Jan) · remote",
-      "goals": [
+        },
         {
           "id": "w4-g1",
           "text": "Final class design, UML in sync",
@@ -490,85 +597,258 @@
       "tasks": {
         "km": [
           {
-            "id": "w4-km-1",
+            "id": "w3-km-36",
             "text": "Refactor to final class design; keep UML in sync",
             "jira": "PBLG2-36",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-km-49",
+            "text": "Prepare development team slides",
+            "jira": "PBLG2-49",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-km-51",
+            "text": "Live demo rehearsal",
+            "jira": "PBLG2-51",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-km-98",
+            "text": "Code review of every Pull Request before merge",
+            "jira": "PBLG2-98",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-km-102",
+            "text": "Extra: video playback kept in sync on two Macs",
+            "jira": "PBLG2-102",
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w3-km-103",
+            "text": "Code freeze: all Pull Requests merged, tests pass",
+            "jira": "PBLG2-103",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "um": [],
         "ps": [
           {
-            "id": "w4-ps-1",
+            "id": "w3-ps-3",
+            "text": "Apply masks to each projector image",
+            "jira": "PBLG2-32",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ps-4",
+            "text": "Fullscreen output on each projector",
+            "jira": "PBLG2-33",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ps-5",
+            "text": "Configuration file",
+            "jira": "PBLG2-34",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ps-35",
             "text": "Optional: gamma correction, simple GUI",
             "jira": "PBLG2-35",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ps-97",
+            "text": "Keystone (perspective) correction per projector + keystone editor",
+            "jira": "PBLG2-97",
+            "done": false,
+            "status": "In Progress"
           }
         ],
         "lt": [
           {
-            "id": "w4-lt-1",
+            "id": "w3-lt-2",
+            "text": "Projector experiment in the room",
+            "jira": "PBLG2-38",
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w3-lt-3",
+            "text": "Photos: without vs with blending",
+            "jira": "PBLG2-39",
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w3-lt-40",
             "text": "Final test run; record known issues",
             "jira": "PBLG2-40",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-lt-99",
+            "text": "Test pattern tool for aligning the projectors",
+            "jira": "PBLG2-99",
+            "done": false,
+            "status": "In Progress"
           }
         ],
         "ra": [
           {
-            "id": "w4-ra-1",
+            "id": "w3-ra-45",
             "text": "Generate HTML docs and check links/images",
             "jira": "PBLG2-45",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ra-49",
+            "text": "Prepare documentation team slides",
+            "jira": "PBLG2-49",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ra-50",
+            "text": "Merge all team slides",
+            "jira": "PBLG2-50",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ra-104",
+            "text": "Proofread all docs (Main Page, Setup Guide, Confluence pages)",
+            "jira": "PBLG2-104",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "sr": [
           {
-            "id": "w4-sr-1",
+            "id": "w3-sr-43",
             "text": "Doxygen comments on all classes and methods",
             "jira": "PBLG2-43",
-            "done": false
+            "done": false,
+            "status": "In Progress"
           }
         ],
         "ld": [
           {
-            "id": "w4-ld-1",
+            "id": "w3-ld-44",
             "text": "Main Page: overview, geometry, diagrams, photos",
             "jira": "PBLG2-44",
-            "done": false
+            "done": false,
+            "status": "In Progress"
+          },
+          {
+            "id": "w3-ld-100",
+            "text": "Main Page outline (sections, which diagrams and photos go where)",
+            "jira": "PBLG2-100",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "ah": [
           {
-            "id": "w4-ah-1",
+            "id": "w3-ah-46",
             "text": "User manual: projector setup and running",
             "jira": "PBLG2-46",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-ah-101",
+            "text": "Setup Guide draft with screenshots from the room test",
+            "jira": "PBLG2-101",
+            "done": false,
+            "status": "To Do"
           }
         ],
         "wy": [
           {
-            "id": "w4-wy-r1",
+            "id": "w3-wy-r1",
             "text": "Weekly progress status report",
             "jira": "PBLG2-15",
-            "done": false
+            "done": false,
+            "status": "To Do"
           },
           {
-            "id": "w4-wy-1",
-            "text": "Milestone report – M4",
+            "id": "w3-wy-1",
+            "text": "Milestone report – M3",
             "jira": "PBLG2-16",
-            "done": false
+            "done": true,
+            "doneAt": "2026-12-15T00:00:00.000Z"
+          },
+          {
+            "id": "w3-wy-49",
+            "text": "Prepare project management team slides",
+            "jira": "PBLG2-49",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w3-wy-96",
+            "text": "Sprint 3 review and retrospective; plan Sprint 4",
+            "jira": "PBLG2-96",
+            "done": false,
+            "status": "To Do"
           }
         ],
-        "my": [],
+        "my": [
+          {
+            "id": "w3-my-95",
+            "text": "Collect what each member did (for the final slides)",
+            "jira": "PBLG2-95",
+            "done": false,
+            "status": "To Do"
+          }
+        ],
         "he": [],
         "co": [
           {
-            "id": "w4-co-r1",
-            "text": "Meeting notes for this week's meetings",
-            "jira": "NEW-2",
-            "done": false
+            "id": "w3-co-94",
+            "text": "Weekly meeting notes (Dec 24)",
+            "jira": "PBLG2-94",
+            "done": false,
+            "status": "To Do"
           }
         ]
+      }
+    },
+    {
+      "id": "w4",
+      "label": "Week 4",
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "milestone": "Holiday · no work 26 Dec – 5 Jan",
+      "goals": [],
+      "tasks": {
+        "km": [],
+        "um": [],
+        "ps": [],
+        "lt": [],
+        "ra": [],
+        "sr": [],
+        "ld": [],
+        "ah": [],
+        "wy": [],
+        "my": [],
+        "he": [],
+        "co": []
       }
     },
     {
@@ -605,19 +885,8 @@
             "id": "w5-km-1",
             "text": "GitHub release: source, README, Doxygen, UML",
             "jira": "PBLG2-47",
-            "done": false
-          },
-          {
-            "id": "w5-km-2",
-            "text": "Prepare development team slides",
-            "jira": "PBLG2-49",
-            "done": false
-          },
-          {
-            "id": "w5-km-3",
-            "text": "Live demo rehearsal",
-            "jira": "PBLG2-51",
-            "done": false
+            "done": false,
+            "status": "To Do"
           },
           {
             "id": "w5-km-4",
@@ -644,6 +913,13 @@
         ],
         "lt": [
           {
+            "id": "w5-lt-107",
+            "text": "Set up projectors in the room before the presentation",
+            "jira": "PBLG2-107",
+            "done": false,
+            "status": "To Do"
+          },
+          {
             "id": "w5-lt-1",
             "text": "Fill in my member slide",
             "jira": "NEW-4",
@@ -651,18 +927,6 @@
           }
         ],
         "ra": [
-          {
-            "id": "w5-ra-1",
-            "text": "Prepare documentation team slides",
-            "jira": "PBLG2-49",
-            "done": false
-          },
-          {
-            "id": "w5-ra-2",
-            "text": "Merge all team slides",
-            "jira": "PBLG2-50",
-            "done": false
-          },
           {
             "id": "w5-ra-3",
             "text": "Fill in my member slide",
@@ -699,25 +963,36 @@
             "id": "w5-wy-r1",
             "text": "Weekly progress status report",
             "jira": "PBLG2-15",
-            "done": false
-          },
-          {
-            "id": "w5-wy-1",
-            "text": "Prepare project management team slides",
-            "jira": "PBLG2-49",
-            "done": false
+            "done": false,
+            "status": "To Do"
           },
           {
             "id": "w5-wy-2",
             "text": "Final report / retrospective",
             "jira": "PBLG2-52",
-            "done": false
+            "done": false,
+            "status": "To Do"
           },
           {
-            "id": "w5-wy-3",
-            "text": "Guide website live",
-            "jira": "NEW-5",
-            "done": false
+            "id": "w5-wy-105",
+            "text": "Guide website: fill in Doxygen, source code and release links; update deliverables table",
+            "jira": "PBLG2-105",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w5-wy-108",
+            "text": "Final presentation",
+            "jira": "PBLG2-108",
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w5-wy-109",
+            "text": "After the project: remove weekly tasks page, delete GitHub token and Vercel variable",
+            "jira": "PBLG2-109",
+            "done": false,
+            "status": "To Do"
           },
           {
             "id": "w5-wy-4",
@@ -739,7 +1014,15 @@
             "id": "w5-he-1",
             "text": "Upload deliverables to Jira/Confluence",
             "jira": "PBLG2-48",
-            "done": false
+            "done": false,
+            "status": "To Do"
+          },
+          {
+            "id": "w5-he-106",
+            "text": "Check every deliverable is reachable from the guide website",
+            "jira": "PBLG2-106",
+            "done": false,
+            "status": "To Do"
           },
           {
             "id": "w5-he-2",
@@ -750,12 +1033,6 @@
         ],
         "co": [
           {
-            "id": "w5-co-r1",
-            "text": "Meeting notes for this week's meetings",
-            "jira": "NEW-2",
-            "done": false
-          },
-          {
             "id": "w5-co-1",
             "text": "Fill in my member slide",
             "jira": "NEW-4",
@@ -764,5 +1041,6 @@
         ]
       }
     }
-  ]
+  ],
+  "syncedFromJira": "2026-12-15"
 }

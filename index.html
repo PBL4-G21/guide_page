@@ -4,23 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OverLap – Two-Projector Stitching · PBL4 Group G2-1 Guide</title>
-<meta name="description" content="Guide to the PBL4 Group G2-1 project: code, documentation, Jira, Confluence wiki and slides in one place.">
+<meta name="description" content="Guide to OverLap, the PBL4 Group G2-1 two-projector stitching project: method, progress, code, documentation, Jira, Confluence wiki and slides in one place.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="brand.css">
 <style>
+  /* OverLap design language: see ../Brand/README.md. Dark is the brand default; light is offered by the toggle. */
   :root {
-    --fg: #0f1115; --fg-2: #4b5160; --fg-3: #8b919e;
-    --bg: #fff; --bg-2: #f7f8fa; --bg-3: #eef0f3; --line: #e6e8ec; --line-2: #d3d7de;
-    --accent: #2457e6; --accent-2: #e9efff;
-    --ok: #16803c; --ok-2: #e8f5ec;
-    --dark: #0d1117; --dark-2: #161b22; --dark-line: #262c36;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    color-scheme: light;
+    --fg: #0f1115; --fg-2: #4b5160; --fg-3: #6b7180;
+    --bg: #ffffff; --bg-2: #f7f8fa; --bg-3: #eef0f3; --line: #e6e8ec; --line-2: #d3d7de;
+    --accent: #2457e6; --accent-hover: #1a44b8; --accent-2: #e9efff; --blend: #0b2a7a;
+    --ok: #16803c; --nav-bg: rgba(255,255,255,.86);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --shadow: 0 1px 2px rgba(15,17,21,.04), 0 16px 40px -20px rgba(15,17,21,.18);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fg: #e6e8ec; --fg-2: #aab1bd; --fg-3: #8b919e;
+    --bg: #0f1115; --bg-2: #161a21; --bg-3: #22262e; --line: #22262e; --line-2: #343a45;
+    --accent: #6f93f2; --accent-hover: #9db8ff; --accent-2: rgba(111,147,242,.14); --blend: #9db8ff;
+    --ok: #3fb950; --nav-bg: rgba(15,17,21,.84);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -28,142 +38,194 @@
   a { color: inherit; text-decoration: none; }
   p a, td a { color: var(--accent); }
   p a:hover, td a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
-  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .wrap { width: min(1140px, 100% - 48px); margin-inline: auto; }
+  h1, h2, h3 { margin: 0; font-family: var(--ol-font-display); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
   .mono { font-family: var(--mono); }
   .muted { color: var(--fg-3); }
   svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line-2); transition: background .12s, border-color .12s, color .12s; }
+  .btn svg.i { width: 16px; height: 16px; }
+  .btn.primary { background: #2457e6; border-color: #2457e6; color: #fff; }
+  .btn.primary:hover { background: #1a44b8; border-color: #1a44b8; }
 
   /* Top bar */
-  nav.top { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: saturate(180%) blur(10px); border-bottom: 1px solid var(--line); }
-  nav.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-  nav.top .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto; white-space: nowrap; }
-  nav.top .brand small { color: var(--fg-3); font-weight: 400; font-size: 14px; }
+  nav.top { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; white-space: nowrap; }
+  nav.top .brand small { color: var(--fg-3); font-size: 13px; padding-left: 10px; border-left: 1px solid var(--line-2); }
   nav.top a.nav { color: var(--fg-2); font-size: 14px; white-space: nowrap; }
   nav.top a.nav:hover { color: var(--fg); }
-  nav.top a.btn-s { font-size: 13px; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 7px; white-space: nowrap; }
-  nav.top a.btn-s:hover { background: var(--bg-2); }
-  @media (max-width: 900px) { nav.top a.nav { display: none; } }
-  @media (max-width: 480px) { nav.top .brand small { display: none; } }
+  nav.top a.btn-s { font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 8px; background: #2457e6; color: #fff; white-space: nowrap; }
+  nav.top a.btn-s:hover { background: #1a44b8; }
+  .theme-btn { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 8px; background: transparent; color: var(--fg-2); cursor: pointer; padding: 0; flex: none; }
+  .theme-btn:hover { color: var(--fg); background: var(--bg-2); }
+  .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-btn .sun { display: none; }
+  :root[data-theme="dark"] .theme-btn .sun { display: block; }
+  :root[data-theme="dark"] .theme-btn .moon { display: none; }
+  @media (max-width: 1000px) { nav.top a.nav { display: none; } }
+  @media (max-width: 480px) { nav.top .brand small { display: none; } nav.top .wrap { gap: 12px; } }
 
-  /* Hero */
-  header.hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-  header.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, #000 20%, transparent 75%); opacity: .7; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding: 80px 0 72px; }
-  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; padding-top: 56px; } }
-  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 6px; }
-  .pill b { font-weight: 500; font-size: 12px; color: var(--accent); background: var(--accent-2); border-radius: 999px; padding: 1px 8px; }
-  .hero h1 { font-size: clamp(40px, 5.6vw, 60px); letter-spacing: -.04em; margin-top: 20px; }
-  .hero p.sub { font-size: 18px; color: var(--fg-2); max-width: 520px; margin: 18px 0 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg); transition: background .12s, border-color .12s; }
-  .btn:hover { background: var(--bg-2); }
-  .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .btn.primary:hover { opacity: .86; background: var(--fg); }
-  .btn svg.i { width: 16px; height: 16px; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 40px 0 0; border-top: 1px solid var(--line); }
-  .facts div { padding: 16px 24px 0 0; margin-right: 24px; border-right: 1px solid var(--line); }
+  /* Hero: always the dark "projection room" */
+  .stage { position: relative; background: #0f1115; color: #e6e8ec; overflow: hidden; border-bottom: 1px solid #22262e; }
+  .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#1a1e26 1px, transparent 1px), linear-gradient(90deg, #1a1e26 1px, transparent 1px); background-size: 56px 56px; opacity: .6; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 84px 0 76px; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; padding: 56px 0; } }
+  .stage h1 { font-size: clamp(40px, 5.6vw, 64px); letter-spacing: -.035em; color: #e6e8ec; }
+  .stage p.sub { font-size: 18px; color: #aab1bd; max-width: 520px; margin: 20px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .stage .btn.ghost { color: #e6e8ec; border-color: #343a45; }
+  .stage .btn.ghost:hover { background: #161a21; border-color: #4b5160; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 44px 0 0; padding-top: 4px; border-top: 1px solid #22262e; }
+  .facts div { padding: 16px 28px 0 0; margin-right: 28px; border-right: 1px solid #22262e; }
   .facts div:last-child { border-right: 0; margin-right: 0; }
   @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts div { border-right: 0; } }
-  .facts dt { font-size: 12.5px; color: var(--fg-3); }
-  .facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; }
-  .facts dd small { display: block; font-weight: 400; color: var(--fg-3); font-size: 13px; }
+  .facts dt { font-size: 12.5px; color: #8b919e; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; color: #e6e8ec; }
+  .facts dd small { display: block; font-weight: 400; color: #8b919e; font-size: 13px; }
+  .beams { width: 100%; height: auto; display: block; }
+
+  /* Sections */
+  section { padding: 96px 0 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; }
+  .num { display: flex; align-items: center; gap: 10px; font: 500 12.5px var(--mono); color: var(--accent); margin-bottom: 12px; }
+  .ramp { display: inline-block; width: 44px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #2457e6 0 40%, #9db8ff 40% 60%, #1a44b8 60% 100%); }
+  .sec-head h2 { font-size: clamp(28px, 3.2vw, 36px); letter-spacing: -.03em; }
+  .sec-head p { margin: 0; color: var(--fg-2); max-width: 500px; }
 
   figure { margin: 0; }
-  .fig { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.12); overflow: hidden; }
-  .fig-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 12px var(--mono); color: var(--fg-3); }
+  .fig { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+  .fig-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 12px var(--mono); color: var(--fg-3); }
   .fig svg { display: block; width: 100%; height: auto; }
   figcaption { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--fg-2); }
   figcaption b { font-weight: 600; color: var(--fg); }
+  .fig svg [fill="#fff"] { fill: var(--bg); }
+  .fig svg [stroke="#0f1115"] { stroke: var(--fg); } .fig svg [fill="#0f1115"] { fill: var(--fg); }
+  .fig svg [stroke="#2457e6"] { stroke: var(--accent); } .fig svg [fill="#2457e6"] { fill: var(--accent); }
+  .fig svg [stroke="#4b5160"] { stroke: var(--fg-2); } .fig svg [fill="#4b5160"] { fill: var(--fg-2); }
+  .fig svg [stroke="#8b919e"] { stroke: var(--fg-3); } .fig svg [fill="#8b919e"] { fill: var(--fg-3); }
+  .fig svg [stroke="#d3d7de"] { stroke: var(--line-2); } .fig svg [stroke="#e6e8ec"] { stroke: var(--line); }
+  .fig svg [stop-color="#0f1115"] { stop-color: var(--fg); } .fig svg [stop-color="#2457e6"] { stop-color: var(--accent); }
 
-  /* Sections */
-  section { padding: 88px 0 0; }
-  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
-  .num { display: block; font: 500 12.5px var(--mono); color: var(--accent); margin-bottom: 10px; }
-  .sec-head h2 { font-size: clamp(26px, 3vw, 32px); letter-spacing: -.03em; }
-  .sec-head p { margin: 0; color: var(--fg-2); max-width: 480px; }
-
-  /* Pipeline */
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .step { padding: 22px 20px; border-left: 1px solid var(--line); position: relative; }
-  .step:first-child { border-left: 0; }
-  .step:not(:last-child)::after { content: ""; position: absolute; right: -6px; top: 30px; width: 10px; height: 10px; background: var(--bg); border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg); z-index: 1; }
-  .step .n { font: 12px var(--mono); color: var(--fg-3); }
-  .step h3 { font: 600 14px var(--mono); letter-spacing: 0; margin: 10px 0 6px; color: var(--accent); }
+  /* Method */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: s; }
+  .step { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+  .step .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 12px var(--mono); color: #fff; background: #2457e6; }
+  .step h3 { font: 600 14px var(--mono); letter-spacing: 0; margin: 14px 0 6px; color: var(--accent); }
   .step p { margin: 0; font-size: 14px; color: var(--fg-2); }
-  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .step { border-top: 1px solid var(--line); } .step::after { display: none; } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step { border-left: 0; } }
-
-  .explain { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; margin-top: 40px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .explain { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
   @media (max-width: 900px) { .explain { grid-template-columns: 1fr; } }
-  .explain h3 { font-size: 20px; }
+  .explain .text { padding: 28px; border: 1px solid var(--line); border-radius: 12px; }
+  .explain h3 { font-size: 21px; }
   .explain p { color: var(--fg-2); margin: 12px 0 0; }
-  .eq { margin-top: 18px; padding: 14px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; font: 13.5px/1.9 var(--mono); }
+  .eq { margin-top: 18px; padding: 14px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; font: 13.5px/1.9 var(--mono); overflow-x: auto; }
   .eq span { color: var(--fg-3); }
   .legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 0 16px 12px; font-size: 12.5px; color: var(--fg-2); }
   .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
   .legend i.d { border-top-style: dashed; }
+  .fig.wide { margin-top: 24px; }
 
-  /* Resource cells */
-  .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .cells > * { background: var(--bg); }
+  /* Progress */
+  .prog-grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  @media (max-width: 900px) { .prog-grid { grid-template-columns: 1fr; } }
+  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--bg); }
+  .panel.hl { background: var(--bg-2); }
+  .big { font: 700 56px/1 var(--ol-font-display); letter-spacing: -.03em; }
+  .big small { font-size: 22px; color: var(--fg-3); font-weight: 500; }
+  .panel .lbl { font-size: 13px; color: var(--fg-3); }
+  .sprint { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+  .sprint b { display: block; color: var(--fg); font-size: 15px; margin-bottom: 2px; }
+  .panel .btn { margin-top: 20px; width: 100%; justify-content: center; }
+  .sbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--bg-3); }
+  .sbar i { display: block; height: 100%; }
+  .k-done { background: var(--accent); } .k-rev { background: var(--blend); } .k-prog { background: var(--accent); opacity: .4; } .k-todo { background: var(--line-2); }
+  .panel .sbar { margin-top: 18px; }
+  .epics { list-style: none; margin: 0; padding: 0; }
+  .epics li { display: grid; grid-template-columns: 1fr 56px; grid-template-areas: "name n" "bar bar"; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .epics li:first-child { padding-top: 0; }
+  .epics li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .epics .name { grid-area: name; font-size: 14px; font-weight: 500; }
+  .epics .name span { color: var(--fg-3); font: 12px var(--mono); margin-right: 8px; }
+  .epics .n { grid-area: n; text-align: right; font: 12.5px var(--mono); color: var(--fg-3); }
+  .epics .sbar { grid-area: bar; }
+  .keys { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: 12.5px; color: var(--fg-2); }
+  .keys i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  /* Resource cards */
+  .cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 900px) { .cells { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .cells { grid-template-columns: 1fr; } }
-  .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; min-height: 176px; transition: background .12s; }
-  a.card:hover { background: var(--bg-2); }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 22px; min-height: 180px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); transition: border-color .12s, transform .15s, box-shadow .15s; }
+  a.card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
   .card .top { display: flex; justify-content: space-between; align-items: center; }
-  .card .ic { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--fg); background: var(--bg); }
+  .card .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--accent); background: var(--accent-2); }
   .card .arrow { color: var(--fg-3); transition: transform .15s, color .15s; }
-  a.card:hover .arrow { color: var(--fg); transform: translate(2px, -2px); }
-  .card h3 { font-size: 15px; margin-top: 8px; }
+  a.card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .card h3 { font-size: 17px; margin-top: 8px; }
   .card p { margin: 0; color: var(--fg-2); font-size: 14px; flex: 1; }
   .card .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--fg-3); }
   .card .url { font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .card.pending { pointer-events: none; background: var(--bg-2); }
-  .card.pending .ic { color: var(--fg-3); border-style: dashed; background: transparent; }
+  .card.pending { pointer-events: none; background: var(--bg-2); border-style: dashed; border-color: var(--line-2); }
+  .card.pending .ic { color: var(--fg-3); background: var(--bg-3); }
   .card.pending h3 { color: var(--fg-2); }
   .card.pending .arrow { display: none; }
 
   .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--fg-2); white-space: nowrap; }
-  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--fg-3); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--fg-3); }
   .status.ok { color: var(--ok); } .status.ok::before { background: var(--ok); border-color: var(--ok); }
   .status.login::before { background: var(--fg-3); }
   .status.prog { color: var(--accent); } .status.prog::before { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+  .status.rev { color: var(--blend); } .status.rev::before { border-color: var(--blend); background: var(--blend); opacity: .9; }
 
   /* Tables */
-  .table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .table { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   th { font-weight: 500; font-size: 12.5px; color: var(--fg-3); background: var(--bg-2); }
   tr:last-child td { border-bottom: 0; }
   tbody tr:hover td { background: var(--bg-2); }
-  td.area { font: 12px var(--mono); color: var(--fg-3); white-space: nowrap; }
+  td.area { font: 600 11.5px var(--mono); letter-spacing: .08em; color: var(--fg-3); white-space: nowrap; }
   td.what { font-weight: 500; }
   @media (max-width: 720px) { .hide-sm { display: none; } }
 
   /* Wiki */
-  .wiki a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; transition: background .12s; }
+  .wiki { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; gap: 1px; background: var(--line); }
+  @media (max-width: 900px) { .wiki { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .wiki { grid-template-columns: 1fr; } }
+  .wiki a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--bg); transition: background .12s; }
   .wiki a:hover { background: var(--bg-2); }
-  .wiki .pg { color: var(--fg-3); }
+  .wiki .pg { color: var(--accent); }
   .wiki b { display: block; font-weight: 500; }
   .wiki span { display: block; font-size: 13px; color: var(--fg-3); }
 
   /* Team */
-  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 900px) { .team { grid-template-columns: 1fr; } }
   .tcard { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .tcard header { padding: 18px 20px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
-  .tcard header .k { font: 12px var(--mono); color: var(--fg-3); }
-  .tcard header h3 { font-size: 17px; margin-top: 4px; }
+  .tcard header { padding: 20px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .tcard header .k { font: 600 11.5px var(--mono); letter-spacing: .1em; color: var(--accent); }
+  .tcard header h3 { font-size: 19px; margin-top: 6px; }
   .tcard header p { margin: 4px 0 0; font-size: 13px; color: var(--fg-2); }
   .tcard ul { list-style: none; margin: 0; padding: 4px 20px; }
   .tcard li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
   .tcard li:last-child { border-bottom: 0; }
-  .ini { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 11.5px var(--mono); color: var(--fg-2); background: var(--bg-3); }
+  .ini { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 11.5px var(--mono); color: var(--accent); background: var(--accent-2); }
   .tcard li b { display: block; font-weight: 500; font-size: 14.5px; }
   .tcard li span { font-size: 12.5px; color: var(--fg-3); }
 
-  /* Timeline */
+  /* Schedule */
+  .sprints { position: relative; display: grid; grid-template-columns: 7fr 7fr 7fr 14fr; gap: 6px; margin-bottom: 40px; }
+  .sp { padding: 12px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; color: var(--fg-2); min-width: 0; }
+  .sp b { display: block; color: var(--fg); font-size: 14px; }
+  .sp.s4 { background-image: repeating-linear-gradient(135deg, transparent 0 8px, var(--bg-3) 8px 9px); }
+  .sp.cur { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+  .sp .hol { display: block; font-size: 12px; color: var(--fg-3); }
+  @media (max-width: 720px) { .sprints { grid-template-columns: 1fr 1fr; } }
   .tlw { position: relative; }
   .tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
   .tlw::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line); }
@@ -173,53 +235,36 @@
   .tl li.done::before { background: var(--accent); border-color: var(--accent); }
   .tl li.now::before { border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-2); }
   .tl .d { font: 12.5px var(--mono); color: var(--fg-3); }
-  .tl h3 { font-size: 15px; margin: 6px 0 4px; }
+  .tl h3 { font-size: 16px; margin: 6px 0 4px; }
   .tl p { margin: 0; font-size: 13.5px; color: var(--fg-2); }
   .tl li.now .d::after { content: "Next"; margin-left: 8px; font: 500 11px var(--font); color: var(--accent); background: var(--accent-2); padding: 1px 7px; border-radius: 999px; }
   @media (max-width: 900px) { .tl { grid-template-columns: 1fr; gap: 22px; } .tlw::before, .tlw .prog { display: none; } .tl li { padding: 0 0 0 28px; } .tl li::before { top: 4px; } }
+  .note { margin-top: 32px; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); font-size: 14px; color: var(--fg-2); }
+  .note b { color: var(--fg); }
 
   /* Usage */
   .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 900px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--dark); border: 1px solid var(--dark-line); border-radius: 12px; overflow: hidden; }
-  .term .bar { padding: 10px 16px; border-bottom: 1px solid var(--dark-line); background: var(--dark-2); font: 12px var(--mono); color: #8b949e; }
-  pre { margin: 0; padding: 18px 20px; color: #e6edf3; overflow-x: auto; font: 13.5px/1.8 var(--mono); }
-  pre .c { color: #6e7681; } pre .p { color: #7ea6ff; user-select: none; }
+  .term { background: #0f1115; border: 1px solid #22262e; border-radius: 12px; overflow: hidden; }
+  .term .bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #22262e; background: #161a21; font: 12px var(--mono); color: #8b919e; }
+  pre { margin: 0; padding: 18px 20px; color: #e6e8ec; overflow-x: auto; font: 13.5px/1.8 var(--mono); }
+  pre .c { color: #8b919e; } pre .p { color: #9db8ff; user-select: none; }
 
-  footer.site { margin-top: 104px; border-top: 1px solid var(--line); background: var(--bg-2); padding: 40px 0; font-size: 13.5px; color: var(--fg-2); }
-  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  /* Footer */
+  footer.site { margin-top: 112px; background: #0f1115; color: #aab1bd; padding: 48px 0; font-size: 13.5px; border-top: 1px solid #22262e; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  footer.site .lock { display: flex; align-items: center; gap: 14px; }
+  footer.site .lock .ol-mark { width: 40px; height: 40px; }
+  footer.site .lock .ol-wm { font-size: 22px; color: #e6e8ec; } footer.site .lock .ol-wm em { color: #6f93f2; }
+  footer.site .lock span { display: block; color: #8b919e; }
   footer.site nav { display: flex; flex-wrap: wrap; gap: 20px; }
-  footer.site a:hover { color: var(--fg); }
-  :root { color-scheme: light; --nav-bg: rgba(255,255,255,.88); --me-bg: #fbfcff; }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --fg: #e8eaee; --fg-2: #aab1bd; --fg-3: #7b8391;
-    --bg: #0b0d11; --bg-2: #12151b; --bg-3: #1c2029; --line: #22262e; --line-2: #343a45;
-    --accent: #7393ff; --accent-2: rgba(115,147,255,.14);
-    --ok: #3fb950; --ok-2: rgba(63,185,80,.14); --warn: #d29922; --err: #f85149;
-    --dark: #07090c; --dark-2: #0e1116; --dark-line: #22262e;
-    --nav-bg: rgba(11,13,17,.85); --me-bg: #10141d;
-  }
-  .fig svg [fill="#fff"] { fill: var(--bg); }
-  .fig svg [stroke="#0f1115"] { stroke: var(--fg); } .fig svg [fill="#0f1115"] { fill: var(--fg); }
-  .fig svg [stroke="#2457e6"] { stroke: var(--accent); } .fig svg [fill="#2457e6"] { fill: var(--accent); }
-  .fig svg [stroke="#4b5160"] { stroke: var(--fg-2); } .fig svg [fill="#4b5160"] { fill: var(--fg-2); }
-  .fig svg [stroke="#8b919e"] { stroke: var(--fg-3); } .fig svg [fill="#8b919e"] { fill: var(--fg-3); }
-  .fig svg [stroke="#d3d7de"] { stroke: var(--line-2); } .fig svg [stroke="#e6e8ec"] { stroke: var(--line); }
-  .fig svg [stop-color="#0f1115"] { stop-color: var(--fg); } .fig svg [stop-color="#2457e6"] { stop-color: var(--accent); }
-  .theme-btn { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--bg); color: var(--fg-2); cursor: pointer; padding: 0; flex: none; }
-  .theme-btn:hover { color: var(--fg); background: var(--bg-2); }
-  .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .theme-btn .sun { display: none; }
-  :root[data-theme="dark"] .theme-btn .sun { display: block; }
-  :root[data-theme="dark"] .theme-btn .moon { display: none; }
+  footer.site a:hover { color: #e6e8ec; }
 </style>
 <script>
-  // Theme: the visitor's choice if saved, otherwise the system setting.
+  // Theme: the visitor's saved choice, otherwise the OverLap default (dark).
   (function () {
     var saved = localStorage.getItem("theme");
-    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
   })();
 </script>
 </head>
@@ -232,8 +277,11 @@
   - Links that do not exist yet use class="card pending" and <span class="status">Due …</span>.
     When the link exists: put the URL in href, remove "pending", change the status
     to <span class="status ok">Available</span>, and update the Deliverables table.
+  - Progress (section 02) is a Jira snapshot: update the numbers, bar widths and the
+    snapshot date by hand (count Task issues per epic and status in PBLG2).
   - Milestone dates live in the data-date attributes of the Schedule list; the page marks
-    past milestones and the next one automatically.
+    past milestones and the next one automatically. Sprint dates follow the Confluence Sprints Guide.
+  - Colors, fonts and the logo come from ../Brand (OverLap brand kit) and brand.css.
   - Search this file for "TODO" to find every blank.
 -->
 
@@ -246,76 +294,59 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.7"/><path d="m21 16-5-5-9 9"/></symbol>
   <symbol id="i-page" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></symbol>
 </svg>
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="OverLap, PBL4 G2-1: back to top"><svg class="ol-mark" viewBox="0 0 64 64" aria-hidden="true"><polygon class="b1" points="14,10 4,56 44,56"/><polygon class="b2" points="50,10 20,56 60,56"/><polygon class="bl" points="32,37.6 20,56 44,56"/><circle class="dot" cx="14" cy="10" r="4"/><circle class="dot" cx="50" cy="10" r="4"/></svg><b class="ol-wm">Over<em>Lap</em></b> <small>PBL4 G2-1</small></a>
+    <a class="brand" href="#top" aria-label="OverLap, PBL4 G2-1: back to top"><svg class="ol-mark" viewBox="0 0 64 64" aria-hidden="true"><polygon class="b1" points="14,10 4,56 44,56"/><polygon class="b2" points="50,10 20,56 60,56"/><polygon class="bl" points="32,37.6 20,56 44,56"/><circle class="dot" cx="14" cy="10" r="4"/><circle class="dot" cx="50" cy="10" r="4"/></svg><b class="ol-wm">Over<em>Lap</em></b><small>PBL4 G2-1</small></a>
     <a class="nav" href="#how">Method</a>
+    <a class="nav" href="#progress">Progress</a>
     <a class="nav" href="#links">Resources</a>
     <a class="nav" href="#deliverables">Deliverables</a>
     <a class="nav" href="#team">Members</a>
     <a class="nav" href="#plan">Schedule</a>
-    <a class="nav" href="#run">Usage</a>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a class="btn-s" href="weekly-tasks.html">Weekly Tasks</a>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="stage" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill"><b>AY2026</b>Ritsumeikan University · PBL4 · Group G2-1</span>
       <h1>Two-Projector Stitching</h1>
-      <p class="sub">Seamless image display across two projectors using edge blending and keystone correction, implemented in Python with OpenCV and NumPy.</p>
+      <p class="sub">OverLap stitches two projected images into one by edge blending and keystone correction, implemented in Python with OpenCV and NumPy.</p>
       <div class="actions">
         <a class="btn primary" href="#links">Project resources <svg class="i"><use href="#i-right"/></svg></a>
-        <a class="btn" href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/overview" target="_blank" rel="noopener"><svg class="i"><use href="#i-book"/></svg>Confluence wiki</a>
+        <a class="btn ghost" href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/overview" target="_blank" rel="noopener"><svg class="i"><use href="#i-book"/></svg>Confluence wiki</a>
       </div>
       <dl class="facts">
         <div><dt>Final presentation</dt><dd>7 Jan 2027 <small id="countdown"></small></dd></div>
         <div><dt>Next milestone</dt><dd id="nextMs">—</dd></div>
-        <div><dt>Group</dt><dd>12 members <small>· 3 teams</small></dd></div>
+        <div><dt>Group</dt><dd>12 members <small>3 teams</small></dd></div>
       </dl>
     </div>
 
-    <figure class="fig">
-      <div class="fig-bar"><span>fig. 1 — projection setup</span><span>top-down, not to scale</span></div>
-      <svg viewBox="0 0 520 330" role="img" aria-label="Two projectors project onto one wall; their images overlap in the middle where they are cross-faded.">
-        <defs>
-          <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#2457e6" stop-opacity=".16"/><stop offset=".7" stop-color="#2457e6" stop-opacity=".16"/><stop offset="1" stop-color="#2457e6" stop-opacity="0"/></linearGradient>
-          <linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#0f1115" stop-opacity="0"/><stop offset=".3" stop-color="#0f1115" stop-opacity=".09"/><stop offset="1" stop-color="#0f1115" stop-opacity=".09"/></linearGradient>
-          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2457e6" stroke-opacity=".35" stroke-width="1"/></pattern>
-        </defs>
-        <!-- wall -->
-        <rect x="30" y="34" width="460" height="120" rx="3" fill="#fff" stroke="#d3d7de"/>
-        <rect x="40" y="44" width="260" height="100" fill="url(#gL)" stroke="#2457e6" stroke-width="1.2"/>
-        <rect x="220" y="44" width="260" height="100" fill="url(#gR)" stroke="#0f1115" stroke-width="1.2"/>
-        <rect x="220" y="44" width="80" height="100" fill="url(#hatch)"/>
-        <text x="30" y="24" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8b919e">wall / screen</text>
-        <text x="50" y="62" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#2457e6">image L</text>
-        <text x="470" y="62" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#0f1115">image R</text>
-        <!-- overlap dimension -->
-        <path d="M220 16v10M300 16v10M220 21h80" stroke="#4b5160" stroke-width="1"/>
-        <text x="310" y="25" text-anchor="start" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">overlap (blend)</text>
-        <!-- beams -->
-        <path d="M150 268 40 144M150 268 300 144" stroke="#2457e6" stroke-width="1" stroke-dasharray="3 4"/>
-        <path d="M370 268 220 144M370 268 480 144" stroke="#0f1115" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4"/>
-        <!-- projectors -->
-        <rect x="122" y="266" width="56" height="26" rx="4" fill="#fff" stroke="#2457e6" stroke-width="1.4"/>
-        <circle cx="150" cy="266" r="6" fill="#fff" stroke="#2457e6" stroke-width="1.4"/>
-        <rect x="342" y="266" width="56" height="26" rx="4" fill="#fff" stroke="#0f1115" stroke-width="1.4"/>
-        <circle cx="370" cy="266" r="6" fill="#fff" stroke="#0f1115" stroke-width="1.4"/>
-        <text x="150" y="312" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">projector L · --side left</text>
-        <text x="370" y="312" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">projector R · --side right</text>
-      </svg>
-      <figcaption><b>Each computer drives one projector.</b> The two images overlap in the middle and are cross-faded so the seam is not visible.</figcaption>
-    </figure>
+    <svg class="beams" viewBox="0 0 560 420" role="img" aria-label="Two projectors light one screen. Their beams overlap in the middle, where the images are blended.">
+      <polygon points="150,40 30,360 370,360" fill="#2457e6" fill-opacity=".55"/>
+      <polygon points="410,40 190,360 530,360" fill="#1a44b8" fill-opacity=".7"/>
+      <polygon points="280,229.1 190,360 370,360" fill="#9db8ff" fill-opacity=".9"/>
+      <circle cx="150" cy="40" r="9" fill="#e6e8ec"/>
+      <circle cx="410" cy="40" r="9" fill="#e6e8ec"/>
+      <rect x="30" y="360" width="500" height="8" rx="4" fill="#343a45"/>
+      <rect x="190" y="360" width="180" height="8" fill="#9db8ff"/>
+      <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#8b919e">
+        <text x="150" y="20" text-anchor="middle">projector L</text>
+        <text x="410" y="20" text-anchor="middle">projector R</text>
+        <text x="30" y="394">image L</text>
+        <text x="530" y="394" text-anchor="end">image R</text>
+        <text x="280" y="394" text-anchor="middle" fill="#9db8ff">overlap · blend zone</text>
+      </g>
+    </svg>
   </div>
 </header>
 
@@ -323,7 +354,7 @@
   <section id="how">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">01</span><h2>Method</h2></div>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>01</span><h2>Method</h2></div>
         <p>Each projector runs the same five-step pipeline on its own half of the image. Class names refer to the <span class="mono">stitcher</span> package.</p>
       </div>
       <div class="steps">
@@ -335,7 +366,7 @@
       </div>
 
       <div class="explain">
-        <div>
+        <div class="text">
           <h3>Gamma-correct edge blending</h3>
           <p>A projector turns a pixel value <span class="mono">v</span> into light <span class="mono">v<sup>γ</sup></span>. For the overlap to look as bright as the rest of the image, the <em>light</em> from both projectors must add up to one, not the pixel values. The light ramp is therefore converted back into pixel weights.</p>
           <div class="eq">
@@ -363,13 +394,72 @@
           <div class="legend"><span><i style="border-color:var(--accent)"></i>light L</span><span><i style="border-color:var(--fg)"></i>light R</span><span><i class="d" style="border-color:var(--accent)"></i>pixel weight L</span><span><i class="d" style="border-color:var(--fg)"></i>pixel weight R</span></div>
         </figure>
       </div>
+
+      <figure class="fig wide">
+        <div class="fig-bar"><span>fig. 1 — projection setup</span><span>top-down, not to scale</span></div>
+        <svg viewBox="0 0 520 330" role="img" aria-label="Two projectors project onto one wall; their images overlap in the middle where they are cross-faded." style="max-height: 360px">
+          <defs>
+            <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#2457e6" stop-opacity=".16"/><stop offset=".7" stop-color="#2457e6" stop-opacity=".16"/><stop offset="1" stop-color="#2457e6" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#0f1115" stop-opacity="0"/><stop offset=".3" stop-color="#0f1115" stop-opacity=".09"/><stop offset="1" stop-color="#0f1115" stop-opacity=".09"/></linearGradient>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2457e6" stroke-opacity=".35" stroke-width="1"/></pattern>
+          </defs>
+          <rect x="30" y="34" width="460" height="120" rx="3" fill="#fff" stroke="#d3d7de"/>
+          <rect x="40" y="44" width="260" height="100" fill="url(#gL)" stroke="#2457e6" stroke-width="1.2"/>
+          <rect x="220" y="44" width="260" height="100" fill="url(#gR)" stroke="#0f1115" stroke-width="1.2"/>
+          <rect x="220" y="44" width="80" height="100" fill="url(#hatch)"/>
+          <text x="30" y="24" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8b919e">wall / screen</text>
+          <text x="50" y="62" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#2457e6">image L</text>
+          <text x="470" y="62" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#0f1115">image R</text>
+          <path d="M220 16v10M300 16v10M220 21h80" stroke="#4b5160" stroke-width="1"/>
+          <text x="310" y="25" text-anchor="start" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">overlap (blend)</text>
+          <path d="M150 268 40 144M150 268 300 144" stroke="#2457e6" stroke-width="1" stroke-dasharray="3 4"/>
+          <path d="M370 268 220 144M370 268 480 144" stroke="#0f1115" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 4"/>
+          <rect x="122" y="266" width="56" height="26" rx="4" fill="#fff" stroke="#2457e6" stroke-width="1.4"/>
+          <circle cx="150" cy="266" r="6" fill="#fff" stroke="#2457e6" stroke-width="1.4"/>
+          <rect x="342" y="266" width="56" height="26" rx="4" fill="#fff" stroke="#0f1115" stroke-width="1.4"/>
+          <circle cx="370" cy="266" r="6" fill="#fff" stroke="#0f1115" stroke-width="1.4"/>
+          <text x="150" y="312" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">projector L · --side left</text>
+          <text x="370" y="312" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#4b5160">projector R · --side right</text>
+        </svg>
+        <figcaption><b>Each computer drives one projector.</b> The two images overlap in the middle and are cross-faded so the seam is not visible.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="progress">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>02</span><h2>Progress</h2></div>
+        <p>Snapshot of the <a href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2" target="_blank" rel="noopener">Jira board</a> on 15 Dec 2026: task counts per epic and status. Each member's tasks for the week are on <a href="weekly-tasks.html">Weekly Tasks</a>.</p>
+      </div>
+      <div class="prog-grid">
+        <div class="panel hl">
+          <span class="lbl">Tasks done</span>
+          <div class="big">37<small> / 86</small></div>
+          <div class="sbar" role="img" aria-label="37 done, 4 in review, 15 in progress, 30 to do"><i class="k-done" style="width:43%"></i><i class="k-rev" style="width:4.7%"></i><i class="k-prog" style="width:17.4%"></i><i class="k-todo" style="width:34.9%"></i></div>
+          <div class="sprint"><b>Sprint 2 · 10–17 Dec</b>UML design and review; start blending code and tests. Ends with <b style="display:inline">M2 Design reviewed</b>.</div>
+          <a class="btn primary" href="weekly-tasks.html"><svg class="i"><use href="#i-check"/></svg>Open Weekly Tasks</a>
+        </div>
+        <div class="panel">
+          <ul class="epics">
+            <li><span class="name"><span>E1</span>Project management &amp; setup</span><span class="n">28/36</span><span class="sbar"><i class="k-done" style="width:77.8%"></i><i class="k-prog" style="width:2.8%"></i><i class="k-todo" style="width:19.4%"></i></span></li>
+            <li><span class="name"><span>E2</span>Research &amp; requirements</span><span class="n">6/6</span><span class="sbar"><i class="k-done" style="width:100%"></i></span></li>
+            <li><span class="name"><span>E3</span>Design (UML)</span><span class="n">1/7</span><span class="sbar"><i class="k-done" style="width:14.3%"></i><i class="k-rev" style="width:57.1%"></i><i class="k-prog" style="width:28.6%"></i></span></li>
+            <li><span class="name"><span>E4</span>Implementation (Python + OpenCV)</span><span class="n">1/13</span><span class="sbar"><i class="k-done" style="width:7.7%"></i><i class="k-prog" style="width:30.8%"></i><i class="k-todo" style="width:61.5%"></i></span></li>
+            <li><span class="name"><span>E5</span>Experiments &amp; testing</span><span class="n">0/5</span><span class="sbar"><i class="k-prog" style="width:80%"></i><i class="k-todo" style="width:20%"></i></span></li>
+            <li><span class="name"><span>E6</span>Documentation (Doxygen)</span><span class="n">1/11</span><span class="sbar"><i class="k-done" style="width:9.1%"></i><i class="k-prog" style="width:36.4%"></i><i class="k-todo" style="width:54.5%"></i></span></li>
+            <li><span class="name"><span>E7</span>Delivery &amp; final presentation</span><span class="n">0/8</span><span class="sbar"><i class="k-todo" style="width:100%"></i></span></li>
+          </ul>
+          <div class="keys"><span><i class="k-done"></i>Done</span><span><i class="k-rev"></i>In review</span><span><i class="k-prog"></i>In progress</span><span><i class="k-todo"></i>To do</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="links">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">02</span><h2>Resources</h2></div>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>03</span><h2>Resources</h2></div>
         <p>Jira and Confluence require an account on the group's Atlassian site; access can be requested from the Project Manager.</p>
       </div>
       <div class="cells">
@@ -382,7 +472,7 @@
         <a class="card" href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2" target="_blank" rel="noopener">
           <div class="top"><span class="ic"><svg class="i"><use href="#i-board"/></svg></span><svg class="i arrow"><use href="#i-arrow"/></svg></div>
           <h3>Jira board</h3>
-          <p>All tasks (PBLG2) by status: to do, in progress, done.</p>
+          <p>The current sprint's tasks (PBLG2) by status: to do, in progress, in review, done.</p>
           <div class="meta"><span class="url">PBLG2/boards/2</span><span class="status login">Login required</span></div>
         </a>
         <a class="card" href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2/timeline" target="_blank" rel="noopener">
@@ -406,15 +496,15 @@
         <a class="card" href="weekly-tasks.html">
           <div class="top"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><svg class="i arrow"><use href="#i-arrow"/></svg></div>
           <h3>Weekly tasks</h3>
-          <p>Shared checklist of each member's tasks and goals, by week.</p>
+          <p>Shared checklist of each member's tasks and goals by week, synced from Jira.</p>
           <div class="meta"><span class="url">/weekly-tasks</span><span class="status ok">Available</span></div>
         </a>
         <a class="card pending" href="#">
-          <!-- TODO: link to the Doxygen HTML (e.g. GitHub Pages) when DOC-5 is done -->
+          <!-- TODO: link to the Doxygen HTML (e.g. GitHub Pages) when DOC-5 (PBLG2-45) is done -->
           <div class="top"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><svg class="i arrow"><use href="#i-arrow"/></svg></div>
           <h3>Doxygen documentation</h3>
           <p>Generated HTML: Main Page, classes, methods and diagrams.</p>
-          <div class="meta"><span class="url">—</span><span class="status">Due 4 Jan 2027</span></div>
+          <div class="meta"><span class="url">—</span><span class="status">Due 25 Dec 2026</span></div>
         </a>
         <a class="card pending" href="#">
           <!-- TODO: link to the main repository once its name is fixed -->
@@ -424,7 +514,7 @@
           <div class="meta"><span class="url">github.com/PBL4-G21/…</span><span class="status">In progress</span></div>
         </a>
         <a class="card pending" href="#">
-          <!-- TODO: link to the GitHub release (DEL-1) -->
+          <!-- TODO: link to the GitHub release (DEL-1, PBLG2-47) -->
           <div class="top"><span class="ic"><svg class="i"><use href="#i-tag"/></svg></span><svg class="i arrow"><use href="#i-arrow"/></svg></div>
           <h3>Final release</h3>
           <p>Tagged release with source, README, Doxygen HTML and UML.</p>
@@ -437,8 +527,8 @@
   <section id="deliverables">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">03</span><h2>Deliverables</h2></div>
-        <p>Final deliverables of the project, the responsible team and their locations.</p>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>04</span><h2>Deliverables</h2></div>
+        <p>Final deliverables of the project, the responsible team and their locations. Status follows Jira.</p>
       </div>
       <div class="table">
       <table>
@@ -446,14 +536,14 @@
         <tbody>
           <tr><td class="area">PROJECT</td><td class="what">Python program (stitching and blending)</td><td class="hide-sm">Development</td><td class="muted">Source repository</td><td><span class="status prog">In progress</span></td></tr>
           <tr><td class="area">PROJECT</td><td class="what">GitHub repository with Issues and Pull Requests</td><td class="hide-sm">Development</td><td><a href="https://github.com/orgs/PBL4-G21/repositories" target="_blank" rel="noopener">GitHub</a></td><td><span class="status prog">In progress</span></td></tr>
-          <tr><td class="area">DOCS</td><td class="what">Code comments in Doxygen style</td><td class="hide-sm">Documentation</td><td class="muted">Doxygen HTML</td><td><span class="status">Not started</span></td></tr>
-          <tr><td class="area">DOCS</td><td class="what">Project overview and design (UML)</td><td class="hide-sm">Documentation</td><td><a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/557057" target="_blank" rel="noopener">Design (UML)</a></td><td><span class="status prog">In progress</span></td></tr>
+          <tr><td class="area">DOCS</td><td class="what">Code comments in Doxygen style</td><td class="hide-sm">Documentation</td><td class="muted">Doxygen HTML</td><td><span class="status prog">In progress</span></td></tr>
+          <tr><td class="area">DOCS</td><td class="what">Project overview and design (UML)</td><td class="hide-sm">Documentation</td><td><a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/557057" target="_blank" rel="noopener">Design (UML)</a></td><td><span class="status rev">In review</span></td></tr>
           <tr><td class="area">DOCS</td><td class="what">Setup instructions and results</td><td class="hide-sm">Documentation</td><td><a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/458754" target="_blank" rel="noopener">Setup Guide</a></td><td><span class="status prog">In progress</span></td></tr>
           <tr><td class="area">DOCS</td><td class="what">Wiki</td><td class="hide-sm">Project management</td><td><a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/overview" target="_blank" rel="noopener">Confluence</a></td><td><span class="status ok">Available</span></td></tr>
-          <tr><td class="area">MGMT</td><td class="what">Jira (tasks, milestones, reports)</td><td class="hide-sm">Project management</td><td><a href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2" target="_blank" rel="noopener">Jira board</a></td><td><span class="status ok">Available</span></td></tr>
+          <tr><td class="area">MGMT</td><td class="what">Jira (tasks, sprints, milestones, reports)</td><td class="hide-sm">Project management</td><td><a href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2" target="_blank" rel="noopener">Jira board</a></td><td><span class="status ok">Available</span></td></tr>
           <tr><td class="area">MGMT</td><td class="what">Meeting notes</td><td class="hide-sm">Project management</td><td><a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/426179" target="_blank" rel="noopener">Meeting Notes</a></td><td><span class="status ok">Available</span></td></tr>
           <tr><td class="area">FINAL</td><td class="what">Slides showing each member's contribution</td><td class="hide-sm">All teams</td><td><a href="https://www.figma.com/slides/m3wySsGYVV8QWpZqAQauz4" target="_blank" rel="noopener">Figma Slides</a></td><td><span class="status prog">Template ready</span></td></tr>
-          <tr><td class="area">FINAL</td><td class="what">Project guide website</td><td class="hide-sm">Project management</td><td><a href="#top">This page</a></td><td><span class="status prog">Template ready</span></td></tr>
+          <tr><td class="area">FINAL</td><td class="what">Project guide website</td><td class="hide-sm">Project management</td><td><a href="#top">This page</a></td><td><span class="status ok">Available</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -463,10 +553,10 @@
   <section id="wiki">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">04</span><h2>Confluence Wiki</h2></div>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>05</span><h2>Confluence Wiki</h2></div>
         <p>Main pages of the PBLG2 space.</p>
       </div>
-      <div class="cells wiki">
+      <div class="wiki">
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/overview" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Home</b><span>Overview, dates, links</span></div></a>
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/426199" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Team Roles</b><span>Responsibilities of each member</span></div></a>
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/491521" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Project Scope</b><span>Problem, goal, scope</span></div></a>
@@ -474,7 +564,7 @@
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/491539" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Research</b><span>Projection geometry, alpha blending</span></div></a>
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/557057" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Design (UML)</b><span>Use case, class, activity, deployment</span></div></a>
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/458754" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Setup Guide</b><span>Install, run, room setup</span></div></a>
-        <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/458773" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Risks</b><span>Risk list and responses</span></div></a>
+        <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/4751361/Sprints+Guide" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Sprints Guide</b><span>Sprints, milestones, weekly meeting</span></div></a>
         <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/426179" target="_blank" rel="noopener"><svg class="i pg"><use href="#i-page"/></svg><div><b>Meeting Notes</b><span>Minutes of all meetings</span></div></a>
       </div>
     </div>
@@ -483,7 +573,7 @@
   <section id="team">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">05</span><h2>Members</h2></div>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>06</span><h2>Members</h2></div>
         <p>Twelve members in three teams. Names are as registered with the university.</p>
       </div>
       <div class="team">
@@ -521,34 +611,41 @@
   <section id="plan">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">06</span><h2>Schedule</h2></div>
-        <p>Milestone dates as defined on the Confluence home page. Progress is tracked on the <a href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2/timeline" target="_blank" rel="noopener">Jira timeline</a>.</p>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>07</span><h2>Schedule</h2></div>
+        <p>Four sprints, each ending with a milestone, as defined in the <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/4751361/Sprints+Guide" target="_blank" rel="noopener">Sprints Guide</a>. Progress is tracked on the <a href="https://pbl4-image-blending.atlassian.net/jira/software/projects/PBLG2/boards/2/timeline" target="_blank" rel="noopener">Jira timeline</a>.</p>
+      </div>
+      <div class="sprints" id="sprints">
+        <div class="sp" data-start="2026-12-03" data-end="2026-12-10"><b>Sprint 1</b>3–10 Dec · Setup</div>
+        <div class="sp" data-start="2026-12-10" data-end="2026-12-17"><b>Sprint 2</b>10–17 Dec · Design</div>
+        <div class="sp" data-start="2026-12-17" data-end="2026-12-24"><b>Sprint 3</b>17–24 Dec · Prototype</div>
+        <div class="sp s4" data-start="2026-12-24" data-end="2027-01-07"><b>Sprint 4</b>24 Dec – 7 Jan · Final<span class="hol">No work 26 Dec – 5 Jan</span></div>
       </div>
       <div class="tlw"><span class="prog" id="tlProg"></span>
       <ol class="tl" id="timeline">
         <li data-date="2026-12-10" data-name="M1 Team and plan"><span class="d">10 Dec 2026</span><h3>M1 Team and plan</h3><p>Roles assigned, tasks entered in Jira</p></li>
         <li data-date="2026-12-17" data-name="M2 Design reviewed"><span class="d">17 Dec 2026</span><h3>M2 Design reviewed</h3><p>Projection geometry and UML diagrams</p></li>
-        <li data-date="2026-12-23" data-name="M3 Prototype"><span class="d">23 Dec 2026</span><h3>M3 Prototype</h3><p>Stitched image on two projectors</p></li>
-        <li data-date="2027-01-04" data-name="M4 Code and docs"><span class="d">04 Jan 2027</span><h3>M4 Code and docs</h3><p>Refactored code, Doxygen, tests</p></li>
-        <li data-date="2027-01-06" data-name="M5 Delivery ready"><span class="d">06 Jan 2027</span><h3>M5 Delivery ready</h3><p>Release, slides, rehearsal</p></li>
+        <li data-date="2026-12-24" data-name="M3 Prototype stitching"><span class="d">24 Dec 2026</span><h3>M3 Prototype</h3><p>Stitched image on two projectors; demo rehearsal</p></li>
+        <li data-date="2026-12-25" data-name="M4 Code and docs complete"><span class="d">25 Dec 2026</span><h3>M4 Code and docs</h3><p>Code freeze, Doxygen, tests, slides</p></li>
+        <li data-date="2027-01-06" data-name="M5 Delivery ready"><span class="d">06 Jan 2027</span><h3>M5 Delivery ready</h3><p>Release and last fixes</p></li>
         <li data-date="2027-01-07" data-name="Final presentation"><span class="d">07 Jan 2027</span><h3>Final presentation</h3><p>Presentation and demonstration</p></li>
       </ol></div>
+      <p class="note"><b>Weekly meeting:</b> every Thursday, 13:10–16:30, during the PBL4 class. Sprint planning and review, projector tests and the demo rehearsal happen in this slot.</p>
     </div>
   </section>
 
   <section id="run">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="num">07</span><h2>Running the Program</h2></div>
+        <div><span class="num"><span class="ramp" aria-hidden="true"></span>08</span><h2>Running the Program</h2></div>
         <p>Preview mode simulates the projected image on a single computer. Complete instructions are in the <a href="https://pbl4-image-blending.atlassian.net/wiki/spaces/PBLG2/pages/458754" target="_blank" rel="noopener">Setup Guide</a>.</p>
       </div>
       <div class="term-grid">
-        <div class="term"><div class="bar">Installation · each computer</div>
+        <div class="term"><div class="bar"><svg class="i" style="width:15px;height:15px"><use href="#i-term"/></svg>Installation · each computer</div>
 <pre><span class="p">$ </span>python3 -m venv .venv
 <span class="p">$ </span>source .venv/bin/activate
 <span class="p">$ </span>pip install -r requirements-dev.txt
 <span class="p">$ </span>pytest</pre></div>
-        <div class="term"><div class="bar">Run</div>
+        <div class="term"><div class="bar"><svg class="i" style="width:15px;height:15px"><use href="#i-term"/></svg>Run</div>
 <pre><span class="c"># preview on a single computer</span>
 <span class="p">$ </span>python main.py settings.json --preview
 
@@ -562,43 +659,45 @@
 
 <footer class="site">
   <div class="wrap">
-    <div><b>OverLap</b> · PBL4 Group G2-1 · Two-Projector Stitching<br><span class="muted">Ritsumeikan University, AY2026 · Last updated 9 December 2026 <!-- TODO: update on each change --></span></div>
-    <nav><a href="#how">Method</a><a href="#links">Resources</a><a href="#team">Members</a><a href="#plan">Schedule</a><a href="weekly-tasks.html">Weekly Tasks</a><a href="#top">Back to top ↑</a></nav>
+    <div class="lock">
+      <svg class="ol-mark" viewBox="0 0 64 64" aria-hidden="true"><polygon points="14,10 4,56 44,56" fill="#2457e6"/><polygon points="50,10 20,56 60,56" fill="#1a44b8"/><polygon points="32,37.6 20,56 44,56" fill="#9db8ff"/><circle cx="14" cy="10" r="4" fill="#e6e8ec"/><circle cx="50" cy="10" r="4" fill="#e6e8ec"/></svg>
+      <div><b class="ol-wm">Over<em>Lap</em></b><span>PBL4 Group G2-1 · Two-Projector Stitching · Ritsumeikan University, AY2026</span><span>Last updated 15 December 2026 <!-- TODO: update on each change --></span></div>
+    </div>
+    <nav><a href="#how">Method</a><a href="#progress">Progress</a><a href="#links">Resources</a><a href="#team">Members</a><a href="#plan">Schedule</a><a href="#run">Usage</a><a href="weekly-tasks.html">Weekly Tasks</a><a href="#top">Back to top ↑</a></nav>
   </div>
 </footer>
 
 <script>
-  // Mark past milestones, highlight the next one, and show the countdown.
+  // Mark past milestones and the current sprint, highlight the next milestone, and show the countdown.
   (function () {
     const today = new Date(); today.setHours(0, 0, 0, 0);
+    const day = (s) => new Date(s + 'T00:00:00');
     const items = [...document.querySelectorAll('#timeline li')];
     let next = null;
-    items.forEach((li, i) => {
-      const d = new Date(li.dataset.date + 'T00:00:00');
-      if (d < today) li.classList.add('done');
+    items.forEach((li) => {
+      if (day(li.dataset.date) < today) li.classList.add('done');
       else if (!next) { next = li; li.classList.add('now'); }
     });
     const done = items.filter((li) => li.classList.contains('done')).length;
     const prog = document.getElementById('tlProg');
     if (prog) prog.style.width = (Math.min(done, items.length - 1) / items.length) * 100 + '%';
-    const days = Math.round((new Date('2027-01-07T00:00:00') - today) / 864e5);
-    document.getElementById('countdown').textContent = days > 0 ? `· in ${days} days` : days === 0 ? '· today' : '';
+    document.querySelectorAll('#sprints .sp').forEach((sp) => {
+      if (day(sp.dataset.start) <= today && today < day(sp.dataset.end)) sp.classList.add('cur');
+    });
+    const days = Math.round((day('2027-01-07') - today) / 864e5);
+    document.getElementById('countdown').textContent = days > 1 ? `in ${days} days` : days === 1 ? 'tomorrow' : days === 0 ? 'today' : '';
     if (next) {
-      const nd = Math.round((new Date(next.dataset.date + 'T00:00:00') - today) / 864e5);
-      document.getElementById('nextMs').innerHTML = `${next.dataset.name} <small>· ${nd === 0 ? 'today' : nd === 1 ? 'tomorrow' : 'in ' + nd + ' days'}</small>`;
+      const nd = Math.round((day(next.dataset.date) - today) / 864e5);
+      document.getElementById('nextMs').innerHTML = `${next.dataset.name} <small>${nd === 0 ? 'today' : nd === 1 ? 'tomorrow' : 'in ' + nd + ' days'}</small>`;
     } else document.getElementById('nextMs').textContent = 'Completed';
   })();
 </script>
 <script>
-  // Light / dark toggle (remembered in this browser; follows the system until clicked).
-  (function () {
-    var root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
-    document.getElementById("themeBtn").addEventListener("click", function () {
-      var next = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = next; localStorage.setItem("theme", next);
-    });
-    mq.addEventListener("change", function (e) { if (!localStorage.getItem("theme")) root.dataset.theme = e.matches ? "dark" : "light"; });
-  })();
+  // Light / dark toggle, remembered in this browser.
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var root = document.documentElement, next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next; localStorage.setItem("theme", next);
+  });
 </script>
 </body>
 </html>
