@@ -625,13 +625,6 @@
             "status": "To Do"
           },
           {
-            "id": "w3-km-102",
-            "text": "Extra: video playback kept in sync on two Macs",
-            "jira": "PBLG2-102",
-            "done": false,
-            "status": "In Progress"
-          },
-          {
             "id": "w3-km-103",
             "text": "Code freeze: all Pull Requests merged, tests pass",
             "jira": "PBLG2-103",
