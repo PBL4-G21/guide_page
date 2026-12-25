@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:32.268Z",
+  "updated": "2026-12-25T07:20:33.236Z",
   "members": [
     {
       "id": "km",
@@ -811,8 +811,9 @@
             "id": "w3-wy-49",
             "text": "Prepare project management team slides",
             "jira": "PBLG2-49",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:20:33.236Z"
           },
           {
             "id": "w3-wy-96",
