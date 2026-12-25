@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:01.493Z",
+  "updated": "2026-12-25T07:21:02.453Z",
   "members": [
     {
       "id": "km",
@@ -392,8 +392,9 @@
             "id": "w2-ps-31",
             "text": "Blend mask generation",
             "jira": "PBLG2-31",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:21:02.453Z"
           }
         ],
         "lt": [
