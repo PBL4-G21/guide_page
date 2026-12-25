@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:01.431Z",
+  "updated": "2026-12-25T07:20:02.376Z",
   "members": [
     {
       "id": "km",
@@ -572,7 +572,8 @@
         {
           "id": "w3-g2",
           "text": "Before/after blending photos taken",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:02.376Z"
         },
         {
           "id": "w3-g3",
