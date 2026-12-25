@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:33.236Z",
+  "updated": "2026-12-25T07:20:34.171Z",
   "members": [
     {
       "id": "km",
@@ -819,8 +819,9 @@
             "id": "w3-wy-96",
             "text": "Sprint 3 review and retrospective; plan Sprint 4",
             "jira": "PBLG2-96",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:20:34.171Z"
           }
         ],
         "my": [
