@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:47.359Z",
+  "updated": "2026-12-25T07:20:56.341Z",
   "members": [
     {
       "id": "km",
@@ -288,7 +288,8 @@
         {
           "id": "w2-g2",
           "text": "Four UML diagrams reviewed by the group",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:56.341Z"
         },
         {
           "id": "w2-g3",
