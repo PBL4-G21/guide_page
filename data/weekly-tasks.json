@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:02.376Z",
+  "updated": "2026-12-25T07:20:03.504Z",
   "members": [
     {
       "id": "km",
@@ -578,7 +578,8 @@
         {
           "id": "w3-g3",
           "text": "Unit tests for masks pass",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:03.504Z"
         },
         {
           "id": "w4-g1",
