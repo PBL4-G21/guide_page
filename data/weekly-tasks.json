@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:50.938Z",
+  "updated": "2026-12-25T07:19:52.297Z",
   "members": [
     {
       "id": "km",
@@ -680,8 +680,9 @@
             "id": "w3-lt-2",
             "text": "Projector experiment in the room",
             "jira": "PBLG2-38",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:19:52.297Z"
           },
           {
             "id": "w3-lt-3",
