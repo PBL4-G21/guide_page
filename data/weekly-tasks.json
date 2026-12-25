@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:08.136Z",
+  "updated": "2026-12-25T07:20:13.764Z",
   "members": [
     {
       "id": "km",
@@ -649,8 +649,9 @@
             "id": "w3-ps-3",
             "text": "Apply masks to each projector image",
             "jira": "PBLG2-32",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:20:13.764Z"
           },
           {
             "id": "w3-ps-4",
