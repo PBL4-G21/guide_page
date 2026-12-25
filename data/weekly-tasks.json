@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:52.297Z",
+  "updated": "2026-12-25T07:19:53.789Z",
   "members": [
     {
       "id": "km",
@@ -696,8 +696,9 @@
             "id": "w3-lt-40",
             "text": "Final test run; record known issues",
             "jira": "PBLG2-40",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:19:53.789Z"
           },
           {
             "id": "w3-lt-99",
