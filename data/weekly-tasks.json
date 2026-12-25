@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:03.504Z",
+  "updated": "2026-12-25T07:20:04.387Z",
   "members": [
     {
       "id": "km",
@@ -584,7 +584,8 @@
         {
           "id": "w4-g1",
           "text": "Final class design, UML in sync",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:04.387Z"
         },
         {
           "id": "w4-g2",
