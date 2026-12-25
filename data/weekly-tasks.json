@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:44.646Z",
+  "updated": "2026-12-25T07:19:45.981Z",
   "members": [
     {
       "id": "km",
@@ -616,8 +616,9 @@
             "id": "w3-km-51",
             "text": "Live demo rehearsal",
             "jira": "PBLG2-51",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:19:45.981Z"
           },
           {
             "id": "w3-km-98",
