@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:16.873Z",
+  "updated": "2026-12-25T07:20:17.963Z",
   "members": [
     {
       "id": "km",
@@ -681,8 +681,9 @@
             "id": "w3-ps-97",
             "text": "Keystone (perspective) correction per projector + keystone editor",
             "jira": "PBLG2-97",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:20:17.963Z"
           }
         ],
         "lt": [
