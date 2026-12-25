@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:11.362Z",
+  "updated": "2026-12-25T07:21:13.178Z",
   "members": [
     {
       "id": "km",
@@ -409,8 +409,9 @@
             "id": "w2-lt-37",
             "text": "Unit tests for mask generation",
             "jira": "PBLG2-37",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:21:13.178Z"
           }
         ],
         "ra": [
