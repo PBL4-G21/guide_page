@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:10.172Z",
+  "updated": "2026-12-25T07:21:11.362Z",
   "members": [
     {
       "id": "km",
@@ -340,8 +340,9 @@
             "id": "w2-km-82",
             "text": "GitHub workflow: Issue for every change, Pull Requests, labels, branch protection",
             "jira": "PBLG2-82",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:21:11.362Z"
           }
         ],
         "um": [
