@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:57.395Z",
+  "updated": "2026-12-25T07:20:58.377Z",
   "members": [
     {
       "id": "km",
@@ -300,7 +300,8 @@
         {
           "id": "w2-g4",
           "text": "Doxygen comment style and Doxyfile agreed",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:58.377Z"
         }
       ],
       "tasks": {
