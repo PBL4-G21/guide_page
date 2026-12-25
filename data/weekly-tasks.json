@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:07.373Z",
+  "updated": "2026-12-25T07:21:09.035Z",
   "members": [
     {
       "id": "km",
@@ -324,8 +324,9 @@
             "id": "w2-km-3",
             "text": "Generate Python skeleton with M+ and push to GitHub",
             "jira": "PBLG2-28",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:21:09.035Z"
           },
           {
             "id": "w2-km-4",
