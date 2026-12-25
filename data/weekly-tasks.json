@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:45.981Z",
+  "updated": "2026-12-25T07:19:47.047Z",
   "members": [
     {
       "id": "km",
@@ -624,9 +624,9 @@
             "id": "w3-km-98",
             "text": "Code review of every Pull Request before merge",
             "jira": "PBLG2-98",
-            "done": true,
+            "done": false,
             "status": "To Do",
-            "doneAt": "2026-12-25T07:19:44.646Z"
+            "doneAt": null
           },
           {
             "id": "w3-km-103",
