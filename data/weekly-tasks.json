@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:39.485Z",
+  "updated": "2026-12-25T07:20:47.359Z",
   "members": [
     {
       "id": "km",
@@ -829,8 +829,9 @@
             "id": "w3-my-95",
             "text": "Collect what each member did (for the final slides)",
             "jira": "PBLG2-95",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:20:47.359Z"
           }
         ],
         "he": [],
