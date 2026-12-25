@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:09.035Z",
+  "updated": "2026-12-25T07:21:10.172Z",
   "members": [
     {
       "id": "km",
@@ -317,8 +317,9 @@
             "id": "w2-km-2",
             "text": "Group design review and fixes",
             "jira": "PBLG2-27",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:21:10.172Z"
           },
           {
             "id": "w2-km-3",
