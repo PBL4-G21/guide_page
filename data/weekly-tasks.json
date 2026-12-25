@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:53.789Z",
+  "updated": "2026-12-25T07:19:55.682Z",
   "members": [
     {
       "id": "km",
@@ -704,8 +704,9 @@
             "id": "w3-lt-99",
             "text": "Test pattern tool for aligning the projectors",
             "jira": "PBLG2-99",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:19:55.682Z"
           }
         ],
         "ra": [
