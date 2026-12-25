@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:58.377Z",
+  "updated": "2026-12-25T07:21:01.493Z",
   "members": [
     {
       "id": "km",
@@ -384,8 +384,9 @@
             "id": "w2-ps-30",
             "text": "Load image and split into left/right with overlap",
             "jira": "PBLG2-30",
-            "done": false,
-            "status": "In Progress"
+            "done": true,
+            "status": "In Progress",
+            "doneAt": "2026-12-25T07:21:01.493Z"
           },
           {
             "id": "w2-ps-31",
