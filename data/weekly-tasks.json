@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:56.341Z",
+  "updated": "2026-12-25T07:20:57.395Z",
   "members": [
     {
       "id": "km",
@@ -294,7 +294,8 @@
         {
           "id": "w2-g3",
           "text": "GitHub repository and Python skeleton ready",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:57.395Z"
         },
         {
           "id": "w2-g4",
