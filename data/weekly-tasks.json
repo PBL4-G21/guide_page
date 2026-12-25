@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:20:34.171Z",
+  "updated": "2026-12-25T07:20:39.485Z",
   "members": [
     {
       "id": "km",
@@ -839,8 +839,9 @@
             "id": "w3-co-94",
             "text": "Weekly meeting notes (Dec 24)",
             "jira": "PBLG2-94",
-            "done": false,
-            "status": "To Do"
+            "done": true,
+            "status": "To Do",
+            "doneAt": "2026-12-25T07:20:39.485Z"
           }
         ]
       }
