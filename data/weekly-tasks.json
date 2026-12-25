@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:19:57.591Z",
+  "updated": "2026-12-25T07:20:01.431Z",
   "members": [
     {
       "id": "km",
@@ -566,7 +566,8 @@
         {
           "id": "w3-g1",
           "text": "Two projectors show one stitched image",
-          "done": false
+          "done": true,
+          "doneAt": "2026-12-25T07:20:01.431Z"
         },
         {
           "id": "w3-g2",
