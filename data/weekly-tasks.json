@@ -1,6 +1,6 @@
 {
   "title": "PBL4 G2-1 – Weekly Tasks",
-  "updated": "2026-12-25T07:21:04.004Z",
+  "updated": "2026-12-25T07:21:04.980Z",
   "members": [
     {
       "id": "km",
@@ -362,8 +362,9 @@
             "id": "w2-um-3",
             "text": "Class diagram (types, initial values, __init__)",
             "jira": "PBLG2-24",
-            "done": false,
-            "status": "In Review"
+            "done": true,
+            "status": "In Review",
+            "doneAt": "2026-12-25T07:21:04.980Z"
           },
           {
             "id": "w2-um-4",
